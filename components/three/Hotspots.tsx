@@ -1,6 +1,6 @@
 'use client';
 import { Html } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useLayoutEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { useViewer } from '@/stores/viewer';
@@ -21,6 +21,7 @@ export function Hotspots({ device }: { device: Device }) {
   const selected = useViewer((s) => s.selectedId);
   const hover = useViewer((s) => s.hover);
 
+  const gl = useThree((s) => s.gl);
   const nodes = useRef<Record<string, HTMLDivElement | null>>({});
   const sizes = useRef<Record<string, { w: number; h: number }>>({});
   const anchor = useRef(new THREE.Vector3());
@@ -85,6 +86,18 @@ export function Hotspots({ device }: { device: Device }) {
 
       visible.add(item.id);
       el.style.transform = `translate3d(${dx}px, ${chosen ?? 0}px, 0)`;
+
+      // The HTML overlay is not always centred on its anchor (RTL flips the static
+      // position), so near an edge measure once and correct the real overflow.
+      if (item.x < 160 || item.x > size.width - 160) {
+        const rect = el.getBoundingClientRect();
+        const box = gl.domElement.getBoundingClientRect();
+        const leftRel = rect.left - box.left;
+        let fix = 0;
+        if (leftRel < 6) fix = 6 - leftRel;
+        else if (leftRel + rect.width > size.width - 6) fix = size.width - 6 - rect.width - leftRel;
+        if (Math.abs(fix) > 0.5) el.style.transform = `translate3d(${dx + fix}px, ${chosen ?? 0}px, 0)`;
+      }
       el.style.opacity = chosen === null ? '0' : '1';
       el.style.pointerEvents = chosen === null ? 'none' : 'auto';
     }
@@ -101,7 +114,7 @@ export function Hotspots({ device }: { device: Device }) {
   return (
     <>
       {device.hotspots.map((h) => (
-        <Html key={h.id} position={h.position} center zIndexRange={[30, 0]} style={{ pointerEvents: 'none', direction: 'ltr' }}>
+        <Html key={h.id} position={h.position} center zIndexRange={[30, 0]} style={{ pointerEvents: 'none' }}>
           <div
             ref={(el) => {
               nodes.current[h.id] = el;
