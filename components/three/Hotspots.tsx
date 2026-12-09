@@ -59,11 +59,16 @@ export function Hotspots({ device }: { device: Device }) {
       const el = nodes.current[item.id];
       if (!el) continue;
       const { w, h } = sizes.current[item.id] ?? { w: 84, h: 22 };
-      const left = item.x - w / 2;
+      // Keep the label inside the stage horizontally, then stack it vertically.
+      let dx = 0;
+      if (item.x - w / 2 < 6) dx = 6 - (item.x - w / 2);
+      else if (item.x + w / 2 > size.width - 6) dx = size.width - 6 - (item.x + w / 2);
+      const left = item.x + dx - w / 2;
 
       let chosen: number | null = null;
       for (const offset of CANDIDATE_OFFSETS) {
         const box: Box = { x: left, y: item.y - h / 2 + offset, w, h };
+        if (box.x < 2 || box.x + box.w > size.width - 2) continue;
         const inBounds = box.x > 4 && box.x + box.w < size.width - 4 && box.y > 4 && box.y + box.h < size.height - 4;
         if (!inBounds) continue;
         const clash = placed.some(
@@ -79,7 +84,7 @@ export function Hotspots({ device }: { device: Device }) {
       }
 
       visible.add(item.id);
-      el.style.transform = `translate3d(0, ${chosen ?? 0}px, 0)`;
+      el.style.transform = `translate3d(${dx}px, ${chosen ?? 0}px, 0)`;
       el.style.opacity = chosen === null ? '0' : '1';
       el.style.pointerEvents = chosen === null ? 'none' : 'auto';
     }
