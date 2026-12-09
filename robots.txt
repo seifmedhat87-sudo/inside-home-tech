@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://seifmedhat87-sudo.github.io/inside-home-tech/sitemap.xml
