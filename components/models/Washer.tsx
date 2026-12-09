@@ -256,7 +256,7 @@ export function WasherModel() {
           {/* door body */}
           <mesh {...door} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.035]} castShadow>
             <cylinderGeometry args={[0.248, 0.248, 0.05, 48]} />
-            <PartMaterial id="w-door" kind="abs" tint="#dfe6ef" />
+            <PartMaterial id="w-door" kind="abs" tint="#9aa5b4" />
           </mesh>
           {/* chrome rim */}
           <mesh {...door} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.061]}>

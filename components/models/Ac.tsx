@@ -99,7 +99,7 @@ export function AcModel() {
     [0.12, 0.5, 0.03],
     [0.16, 0.1, 0.05],
     [0.18, -0.3, 0.06],
-    [0.2, -0.62, 0.07],
+    [0.2, -0.46, 0.07],
   ];
 
   const condenserGeometry = useMemo(() => {
