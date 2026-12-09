@@ -59,8 +59,8 @@ export function ViewerToolbar({ device }: { device: Device }) {
   };
 
   return (
-    <div className="pointer-events-none absolute left-3 top-20 z-30 flex flex-col items-start gap-1.5">
-      <div className="pointer-events-auto flex flex-col gap-1.5 rounded-2xl border border-white/10 bg-ink-950/70 p-1.5 backdrop-blur-xl">
+    <div className="pointer-events-none absolute bottom-2 left-1/2 z-30 flex -translate-x-1/2 flex-row items-center gap-1.5 lg:bottom-auto lg:left-3 lg:top-20 lg:translate-x-0 lg:flex-col lg:items-start">
+      <div className="pointer-events-auto flex flex-row items-center gap-1 rounded-2xl border border-white/10 bg-ink-950/70 p-1.5 backdrop-blur-xl lg:flex-col lg:gap-1.5">
         <button onClick={() => setPanel(panel === 'layers' ? null : 'layers')} className={`icon-btn ${panel === 'layers' ? '!border-electric !text-electric' : ''}`} aria-label="الطبقات" title="الطبقات">
           <IconLayers size={16} />
         </button>
@@ -84,22 +84,22 @@ export function ViewerToolbar({ device }: { device: Device }) {
         <button onClick={toggleLabels} className={`icon-btn ${labels ? '!border-white/40 !text-paper' : ''}`} aria-label="الأسماء" title="أسماء المكونات">
           <span className="text-[11px] font-semibold">Aa</span>
         </button>
-        <span className="mx-1 my-0.5 h-px bg-white/10" />
+        <span className="mx-1 my-0.5 hidden h-px bg-white/10 lg:block" />
         <button onClick={() => { reset(); flyTo(device.defaultCamera); }} className="icon-btn" aria-label="إعادة الكاميرا" title="إعادة الكاميرا">
           <IconReset size={16} />
         </button>
-        <button onClick={snapshot} className="icon-btn" aria-label="صورة" title="التقاط صورة">
+        <button onClick={snapshot} className="icon-btn hidden lg:inline-flex" aria-label="صورة" title="التقاط صورة">
           <IconCamera size={16} />
         </button>
-        <button onClick={share} className="icon-btn" aria-label="مشاركة" title="مشاركة">
+        <button onClick={share} className="icon-btn hidden lg:inline-flex" aria-label="مشاركة" title="مشاركة">
           {copied ? <IconCheck size={16} className="text-mech" /> : <IconShare size={16} />}
         </button>
-        <button onClick={fullscreen} className="icon-btn" aria-label="ملء الشاشة" title="ملء الشاشة">
+        <button onClick={fullscreen} className="icon-btn hidden lg:inline-flex" aria-label="ملء الشاشة" title="ملء الشاشة">
           <IconExpand size={16} />
         </button>
         <button
           onClick={() => setQuality(QUALITY_ORDER[(QUALITY_ORDER.indexOf(quality) + 1) % QUALITY_ORDER.length])}
-          className="icon-btn w-auto px-1.5 text-[9px] font-semibold"
+          className="icon-btn hidden w-auto px-1.5 text-[9px] font-semibold lg:inline-flex"
           aria-label="الجودة"
           title={`الجودة: ${QUALITY_LABEL[quality]}`}
         >
@@ -108,7 +108,7 @@ export function ViewerToolbar({ device }: { device: Device }) {
       </div>
 
       {panel === 'layers' && (
-        <div className="pointer-events-auto absolute left-full top-0 ml-2 w-[300px] rounded-2xl border border-white/[0.12] bg-ink-950/90 p-3 backdrop-blur-xl">
+        <div className="pointer-events-auto absolute bottom-full left-0 mb-2 w-[min(300px,calc(100vw-1.5rem))] rounded-2xl border border-white/[0.12] bg-ink-950/90 p-3 backdrop-blur-xl lg:bottom-auto lg:left-full lg:top-0 lg:mb-0 lg:ml-2">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-[11px] text-muted">طبقات العرض</span>
             <button onClick={() => setPanel(null)} className="text-muted hover:text-paper" aria-label="إغلاق">
@@ -120,7 +120,7 @@ export function ViewerToolbar({ device }: { device: Device }) {
       )}
 
       {panel === 'explode' && (
-        <div className="pointer-events-auto absolute left-full top-0 ml-2 w-[260px] rounded-2xl border border-white/[0.12] bg-ink-950/90 p-4 backdrop-blur-xl">
+        <div className="pointer-events-auto absolute bottom-full left-0 mb-2 w-[min(260px,calc(100vw-1.5rem))] rounded-2xl border border-white/[0.12] bg-ink-950/90 p-4 backdrop-blur-xl lg:bottom-auto lg:left-full lg:top-0 lg:mb-0 lg:ml-2">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-[11px] text-muted">مستوى التفكيك</span>
             <button onClick={() => setPanel(null)} className="text-muted hover:text-paper" aria-label="إغلاق">

@@ -151,6 +151,17 @@ export function FridgeModel() {
             <PartMaterial id="c-shell" kind="rubber" />
           </mesh>
         ))}
+        {/* kickplate: covers the compressor bay at the bottom front */}
+        <mesh {...shell} position={[0, -0.775, 0.332]} castShadow>
+          <boxGeometry args={[0.68, 0.27, 0.016]} />
+          <PartMaterial id="c-shell" kind="steel" tint="#8e98a7" />
+        </mesh>
+        {[-0.845, -0.8, -0.755].map((y) => (
+          <mesh key={y} {...shell} position={[0, y, 0.342]}>
+            <boxGeometry args={[0.5, 0.014, 0.004]} />
+            <PartMaterial id="c-shell" kind="plastic-dark" />
+          </mesh>
+        ))}
       </Part>
 
       {/* ---------- liner ---------- */}

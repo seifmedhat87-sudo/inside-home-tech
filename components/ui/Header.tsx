@@ -11,7 +11,7 @@ import { LocaleSync } from './LocaleSync';
 const NAV = [
   { href: '/explore/', label: 'استكشف' },
   { href: '/compare/', label: 'قارن' },
-  { href: '/about/', label: 'المنصة' },
+  { href: '/about/', label: 'المنصة', desktopOnly: true },
 ];
 
 export function Header() {
@@ -47,7 +47,7 @@ export function Header() {
       <StoreHydration />
       <LocaleSync />
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? 'border-b border-white/10 bg-ink-950/80 backdrop-blur-xl' : 'bg-transparent'}`}>
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5" aria-label="Inside Home Tech">
             <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/[0.12] bg-white/[0.04] text-electric">
               <IconCube size={18} />
@@ -58,14 +58,14 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="flex items-center gap-1" aria-label="التنقل">
+          <nav className="flex items-center gap-0.5 sm:gap-1" aria-label="التنقل">
             {NAV.map((item) => {
               const active = pathname?.startsWith(item.href.replace(/\/$/, ''));
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3 py-1.5 text-[13px] transition ${active ? 'bg-white/[0.07] text-paper' : 'text-paper/65 hover:text-paper'}`}
+                  className={`rounded-full px-2.5 py-1.5 text-[12.5px] transition sm:px-3 sm:text-[13px] ${item.desktopOnly ? 'hidden sm:inline-flex' : ''} ${active ? 'bg-white/[0.07] text-paper' : 'text-paper/65 hover:text-paper'}`}
                 >
                   {item.label}
                 </Link>
@@ -73,7 +73,7 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <button onClick={() => setOpen(true)} className="icon-btn" aria-label="بحث">
               <IconSearch size={17} />
             </button>
