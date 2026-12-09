@@ -258,9 +258,9 @@ export function WasherModel() {
             <cylinderGeometry args={[0.248, 0.248, 0.05, 48]} />
             <PartMaterial id="w-door" kind="abs" tint="#9aa5b4" />
           </mesh>
-          {/* chrome rim */}
-          <mesh {...door} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.061]}>
-            <torusGeometry args={[0.222, 0.014, 12, 48]} />
+          {/* chrome rim (torus already lies in the XY plane, facing the door) */}
+          <mesh {...door} position={[0, 0, 0.058]}>
+            <torusGeometry args={[0.238, 0.013, 12, 48]} />
             <PartMaterial id="w-door" kind="aluminum" />
           </mesh>
           {/* glass bowl */}
@@ -281,8 +281,8 @@ export function WasherModel() {
       </Part>
 
       <Part id="w-gasket" dir={[0, 0, 0.8]} distance={0.4}>
-        <mesh {...gasket} position={[0, 0.06, 0.288]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.222, 0.018, 10, 44]} />
+        <mesh {...gasket} position={[0, 0.06, 0.292]}>
+          <torusGeometry args={[0.232, 0.016, 10, 44]} />
           <PartMaterial id="w-gasket" kind="rubber" />
         </mesh>
       </Part>

@@ -14,6 +14,14 @@ export function DeviceCard({ device, index = 0 }: { device: Device; index?: numb
         style={{ background: `radial-gradient(120% 100% at 70% 0%, ${device.accent}22, transparent 60%), linear-gradient(160deg, #0b0f18, #05070c)` }}
       >
         <div className="absolute inset-0 opacity-[0.16]" style={{ backgroundImage: 'linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)', backgroundSize: '34px 34px' }} />
+        <img
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/thumbs/${device.slug}.png`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute inset-x-0 bottom-1 mx-auto h-[86%] w-auto max-w-[88%] object-contain object-bottom drop-shadow-[0_22px_34px_rgba(0,0,0,0.5)] transition duration-700 group-hover:scale-[1.04]"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent" />
         <span className="absolute right-5 top-5 font-display text-[11px] tracking-[0.24em] text-paper/40">0{index + 1}</span>
         <div className="absolute inset-x-5 bottom-5 flex items-end justify-between">
           <div>
