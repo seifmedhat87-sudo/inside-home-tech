@@ -79,7 +79,7 @@ export function DeviceExperience({ device }: { device: Device }) {
           <StageRail device={device} />
         </div>
 
-        <div className="pointer-events-none absolute bottom-2 right-3 z-10 hidden text-[10px] text-muted/60 lg:block">
+        <div className="pointer-events-none absolute left-1/2 top-[74px] z-10 hidden -translate-x-1/2 text-[10px] tracking-wide text-muted/60 lg:block">
           اسحب للدوران · عجلة الماوس للتقريب · اضغط أي مكوّن
         </div>
       </div>

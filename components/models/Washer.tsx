@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { Part, PartMaterial, usePick } from '@/components/three/Part';
@@ -17,8 +17,8 @@ function DoorGroup({ children, open }: { children: React.ReactNode; open: boolea
     ref.current.rotation.y += (target - ref.current.rotation.y) * Math.min(1, dt * 3);
   });
   return (
-    <group ref={ref} position={[-0.29, 0.08, 0.3]}>
-      <group position={[0.29, -0.08, 0]}>{children}</group>
+    <group ref={ref} position={[-0.29, 0.06, 0.3]}>
+      <group position={[0.29, -0.06, 0]}>{children}</group>
     </group>
   );
 }
@@ -47,6 +47,19 @@ export function WasherModel() {
   const pressostat = usePick('w-pressostat');
   const board = usePick('w-board');
   const damper = usePick('w-damper');
+
+  const frontShape = useMemo(() => {
+    const shape = new THREE.Shape();
+    shape.moveTo(-0.29, -0.415);
+    shape.lineTo(0.29, -0.415);
+    shape.lineTo(0.29, 0.415);
+    shape.lineTo(-0.29, 0.415);
+    shape.closePath();
+    const hole = new THREE.Path();
+    hole.absarc(0, 0.06, 0.238, 0, Math.PI * 2, true);
+    shape.holes.push(hole);
+    return shape;
+  }, []);
 
   const drumRef = useRef<THREE.Group>(null);
   const wholeRef = useRef<THREE.Group>(null);
@@ -86,21 +99,37 @@ export function WasherModel() {
           <boxGeometry args={[W, H, 0.02]} />
           <PartMaterial id="w-shell" kind="steel" />
         </mesh>
-        {/* front panel with a round opening */}
-        <mesh {...shell} position={[0, 0.33, 0.29]} castShadow receiveShadow>
-          <boxGeometry args={[W, 0.19, 0.02]} />
-          <PartMaterial id="w-shell" kind="steel" />
+        {/* front panel: one sheet with the round porthole cut out */}
+        <mesh {...shell} position={[0, 0, 0.28]} castShadow receiveShadow>
+          <extrudeGeometry args={[frontShape, { depth: 0.02, bevelEnabled: false, curveSegments: 48 }]} />
+          <PartMaterial id="w-shell" kind="steel" tint="#aab4c2" />
         </mesh>
-        <mesh {...shell} position={[0, -0.33, 0.29]} castShadow receiveShadow>
-          <boxGeometry args={[W, 0.19, 0.02]} />
-          <PartMaterial id="w-shell" kind="steel" />
+        {/* control panel */}
+        <mesh {...shell} position={[0, 0.4, 0.235]} castShadow>
+          <boxGeometry args={[W - 0.02, 0.09, 0.11]} />
+          <PartMaterial id="w-shell" kind="abs" tint="#dbe2ec" />
         </mesh>
-        {[-0.245, 0.245].map((x) => (
-          <mesh key={x} {...shell} position={[x, 0, 0.29]} castShadow receiveShadow>
-            <boxGeometry args={[0.11, 0.48, 0.02]} />
-            <PartMaterial id="w-shell" kind="steel" />
-          </mesh>
-        ))}
+        <mesh {...shell} position={[0.16, 0.4, 0.292]}>
+          <cylinderGeometry args={[0.035, 0.035, 0.028, 24]} />
+          <PartMaterial id="w-shell" kind="plastic-dark" />
+        </mesh>
+        <mesh position={[-0.1, 0.4, 0.293]}>
+          <boxGeometry args={[0.2, 0.045, 0.004]} />
+          <meshStandardMaterial color="#0b1018" roughness={0.35} metalness={0.2} />
+        </mesh>
+        <mesh position={[-0.05, 0.4, 0.296]}>
+          <boxGeometry args={[0.05, 0.012, 0.002]} />
+          <meshStandardMaterial color="#67e8f9" emissive="#67e8f9" emissiveIntensity={power ? 1.8 : 0.05} />
+        </mesh>
+        {/* feet */}
+        {[-0.24, 0.24].map((x) =>
+          [-0.24, 0.24].map((z) => (
+            <mesh key={`${x}-${z}`} {...shell} position={[x, -0.435, z]}>
+              <cylinderGeometry args={[0.024, 0.024, 0.03, 16]} />
+              <PartMaterial id="w-shell" kind="rubber" />
+            </mesh>
+          )),
+        )}
       </Part>
 
       {/* drum + tub */}
@@ -184,13 +213,13 @@ export function WasherModel() {
       </Part>
 
       <Part id="w-detergent" dir={[0.2, 0.4, 0.7]} distance={0.3}>
-        <mesh {...drawer} position={[0.12, 0.38, 0.24]}>
-          <boxGeometry args={[0.2, 0.06, 0.12]} />
+        <mesh {...drawer} position={[0.12, 0.3, 0.245]}>
+          <boxGeometry args={[0.2, 0.06, 0.09]} />
           <PartMaterial id="w-detergent" kind="abs" />
         </mesh>
-        <mesh {...drawer} position={[0.12, 0.38, 0.305]}>
-          <boxGeometry args={[0.2, 0.05, 0.008]} />
-          <PartMaterial id="w-detergent" kind="glass" />
+        <mesh {...drawer} position={[0.12, 0.3, 0.292]}>
+          <boxGeometry args={[0.2, 0.055, 0.008]} />
+          <PartMaterial id="w-detergent" kind="abs" tint="#c9d3df" />
         </mesh>
       </Part>
 
@@ -224,24 +253,36 @@ export function WasherModel() {
       {/* door */}
       <Part id="w-door" dir={[0, 0, 1]} distance={0.55}>
         <DoorGroup open={doorOpen}>
-          <mesh {...door} position={[0, 0.08, 0.02]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-            <torusGeometry args={[0.19, 0.028, 12, 40]} />
-            <PartMaterial id="w-door" kind="steel" />
+          {/* door body */}
+          <mesh {...door} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.035]} castShadow>
+            <cylinderGeometry args={[0.248, 0.248, 0.05, 48]} />
+            <PartMaterial id="w-door" kind="abs" tint="#dfe6ef" />
           </mesh>
-          <mesh {...door} position={[0, 0.08, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.175, 0.175, 0.012, 40]} />
+          {/* chrome rim */}
+          <mesh {...door} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.061]}>
+            <torusGeometry args={[0.222, 0.014, 12, 48]} />
+            <PartMaterial id="w-door" kind="aluminum" />
+          </mesh>
+          {/* glass bowl */}
+          <mesh {...door} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.05]}>
+            <cylinderGeometry args={[0.16, 0.16, 0.012, 40]} />
             <PartMaterial id="w-door" kind="glass" />
           </mesh>
-          <mesh {...door} position={[0, 0.08, 0.08]}>
-            <cylinderGeometry args={[0.07, 0.07, 0.05, 24]} />
+          <mesh {...door} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.085]}>
+            <cylinderGeometry args={[0.115, 0.075, 0.05, 32, 1, true]} />
             <PartMaterial id="w-door" kind="glass" />
+          </mesh>
+          {/* handle */}
+          <mesh {...door} position={[0.2, 0, 0.09]} castShadow>
+            <boxGeometry args={[0.035, 0.19, 0.028]} />
+            <PartMaterial id="w-door" kind="aluminum" />
           </mesh>
         </DoorGroup>
       </Part>
 
       <Part id="w-gasket" dir={[0, 0, 0.8]} distance={0.4}>
-        <mesh {...gasket} position={[0, 0.08, 0.285]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.215, 0.022, 10, 40]} />
+        <mesh {...gasket} position={[0, 0.06, 0.288]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.222, 0.018, 10, 44]} />
           <PartMaterial id="w-gasket" kind="rubber" />
         </mesh>
       </Part>
