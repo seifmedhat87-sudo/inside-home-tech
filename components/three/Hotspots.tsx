@@ -101,7 +101,7 @@ export function Hotspots({ device }: { device: Device }) {
   return (
     <>
       {device.hotspots.map((h) => (
-        <Html key={h.id} position={h.position} center zIndexRange={[30, 0]} style={{ pointerEvents: 'none' }}>
+        <Html key={h.id} position={h.position} center zIndexRange={[30, 0]} style={{ pointerEvents: 'none', direction: 'ltr' }}>
           <div
             ref={(el) => {
               nodes.current[h.id] = el;
@@ -113,7 +113,8 @@ export function Hotspots({ device }: { device: Device }) {
               onClick={() => select(h.componentId)}
               onMouseEnter={() => hover(h.componentId)}
               onMouseLeave={() => hover(null)}
-              className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] leading-4 backdrop-blur transition ${
+              dir="rtl"
+            className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] leading-4 backdrop-blur transition ${
                 selected === h.componentId
                   ? 'border-electric bg-electric/25 text-white'
                   : 'border-white/25 bg-ink-950/70 text-paper/90 hover:border-electric/70 hover:text-white'
