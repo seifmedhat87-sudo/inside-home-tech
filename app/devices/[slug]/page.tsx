@@ -41,6 +41,25 @@ export default function DevicePage({ params }: { params: { slug: string } }) {
       </div>
 
       <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6">
+        {device.slug === 'fridge' && (
+          <Link
+            href="/devices/fridge/3d/"
+            className="group mt-10 flex flex-col gap-4 rounded-2xl border border-electric/30 bg-electric/[0.06] p-5 transition hover:border-electric/60 hover:bg-electric/[0.1] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+          >
+            <div>
+              <p className="label text-electric">شرح تفاعلي 3D</p>
+              <p className="mt-2 text-[15px] font-semibold text-paper">شوف دورة التبريد كاملة في ثلاثي الأبعاد</p>
+              <p className="mt-1 max-w-xl text-[13px] leading-7 text-paper/65">
+                مقطع مفتوح للتلاجة تدور فيه بنفسك: الضاغط، المكثف، الأنبوب الشعري، المبخر، مسار الهوا، الترموستات، والجاسكيت — سبع خطوات بالعربي.
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-electric/40 px-4 py-2 text-[13px] font-semibold text-electric transition group-hover:bg-electric group-hover:text-ink">
+              افتح الشرح
+              <IconArrowUpLeft className="h-3.5 w-3.5" />
+            </span>
+          </Link>
+        )}
+
         <div className="grid gap-10 border-t border-white/10 pt-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <p className="label">عن الجهاز</p>
